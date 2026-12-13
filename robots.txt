@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vam0laa.github.io/sitemap.xml

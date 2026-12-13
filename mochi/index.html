@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Mochi — niri.run</title><meta name="description" content="Personal AI companion & desktop agent. In development."><link rel="canonical" href="https://vam0laa.github.io/mochi/">
+ <link rel="alternate" hreflang="en" href="https://vam0laa.github.io/mochi/"><link rel="alternate" hreflang="tr" href="https://vam0laa.github.io/tr/mochi/">
+ <meta property="og:type" content="website"><meta property="og:title" content="Mochi — niri.run"><meta property="og:url" content="https://vam0laa.github.io/mochi/"><meta property="og:description" content="Personal AI companion & desktop agent. In development.">
+ <meta property="og:image" content="https://vam0laa.github.io/mochi-share.jpg"><meta name="twitter:card" content="summary_large_image">
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Mochi","url":"https://vam0laa.github.io/mochi/","inLanguage":"en"}</script>
+ <script>
+ const hours={"5":"dawn","8":"day","17":"dusk","20":"night"}, skies=["auto","dawn","day","dusk","night"];
+ const clock=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'Europe/Istanbul'});
+ function currentSky(time){return hours[Object.keys(hours).filter(h=>+h<=parseInt(time,10)).pop()]||'night'}
+ const doc=document.documentElement;
+ let choice='auto';
+ try{
+ const pref=localStorage.getItem('sky');
+ if(skies.includes(pref))choice=pref;
+ doc.classList.toggle('returning',!!localStorage.getItem('visited'));
+ doc.classList.toggle('still',localStorage.getItem('pause')==='yes');
+ localStorage.setItem('visited','1')
+ }catch{}
+ doc.dataset.theme=choice==='auto'?currentSky(clock.format()):choice;
+ 
+ </script><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/pages.css"><link rel="icon" href="/icon.svg">
+ <script defer src="/app.js"></script><script defer src="/world.js"></script>
+ 
+ </head>
+ <body class="inside "><a class="skip" href="#content">Skip to content</a><div class="bar"><a class="brand" href="/"><svg aria-hidden="true" viewBox="0 0 73 32"><path fill="currentColor" d="M0 32 18 2Q19 0 22 0H35L44 13H26L16 30Q15 32 12 32ZM29 18H47L57 2Q58 0 61 0H73L55 30Q54 32 51 32H38Z"/></svg>niri.run</a>
+ <button data-settings>◷ <time></time></button>
+ <a class="language" href="/tr/mochi/">TR</a>
+ <button data-atlas>Explore　☰</button></div>
+ <main id="content"><div class="case mochi"><div><a href="/#projects">← Projects</a><h1>Mochi</h1><strong>In development</strong><p class="lead">Personal AI companion & desktop agent</p></div>
+ <figure><div class="diagram" aria-hidden="true">
+  <svg viewBox="0 0 400 260" fill="none" stroke="currentColor">
+    <g stroke-dasharray="3 6"><ellipse cx="200" cy="130" rx="150" ry="63" transform="rotate(29 200 130)"/>
+    <ellipse cx="200" cy="130" rx="150" ry="63" transform="rotate(-29 200 130)"/></g>
+    <path d="M144 148C144 78 256 78 256 148Q256 169 200 169T144 148" fill="#fff9ee" stroke-width="2"/>
+    <path d="M179 132v6m42-6v6" stroke-width="6" stroke-linecap="round"/>
+    <path d="M192 142q8 9 16 0" stroke-width="2"/>
+    <g transform="translate(249 94) scale(.6)" fill="#fe7d64"><path d="M0-22C3-7 5-4 19 0 5 3 3 7 0 22-3 7-5 4-19 0-5-4-3-7 0-22"/></g>
+  </svg><span>Voice</span><span>Local memory</span><span>Desktop</span><span>Character</span></div><figcaption>Concept · development goals</figcaption></figure></div>
+ <div class="chapter"><p class="lead">An open-source project in development. The idea is to give an AI companion a place on the desktop, beyond a chat window.</p><div><h2>What stays on the desktop?</h2><p>The design goal is to keep memories on the device while letting the user supply a model key (BYOK). A voice, a personality and permission to use desktop tools are separate design questions. The diagram maps that intention.</p><p>Goals include an animated anime character, local memory, voice conversations and computer control. These are development goals, not a list of shipped features.</p>
+ </div></div>
+ <a class="visit" href="/codex/">Codex UI　↗</a></main><div class="bar tail"><a href="/">← niri.run</a><a class="visit" href="/room/">niri’s room　↗</a></div><dialog id="atlas" class="panel" aria-labelledby="atlasTitle">
+ <form method="dialog"><button class="shut" aria-label="Close">×</button></form>
+ <h2 id="atlasTitle">Explore</h2>
+ <input type="search" autofocus placeholder="Search this world" aria-label="Search">
+ <div class="routes"><a  href="/">Home</a><a  href="/room/">niri’s room</a><a  href="/karia/">Karia</a><a aria-current="page" href="/mochi/">Mochi</a><a  href="/codex/">Codex UI</a><a  href="/garden/">Digital garden</a><a  href="/now/">Now</a><a  href="/setup/">Setup</a><a  href="/guestbook/">Guestbook</a><a  href="/archive/">Archive & keepsakes</a><a  href="/#about">About</a><a  href="/#projects">Projects</a><a  href="/#journal">Journal</a><a  href="/#contact">Contact</a>
+ <button data-settings>Atmosphere</button>
+ <button data-mix>Music</button>
+ <button data-change="auto">Automatic</button><button data-change="dawn">Dawn</button><button data-change="day">Day</button><button data-change="dusk">Dusk</button><button data-change="night">Night</button>
+ <button data-film>Cinema</button></div>
+ <p hidden role="status">No matches</p></dialog>
+ <dialog id="settings" class="panel" aria-labelledby="settingsTitle">
+ <form method="dialog"><button class="shut" aria-label="Close">×</button></form>
+ <h2 id="settingsTitle">Atmosphere</h2>
+ <div class="zone">Türkiye · <time></time></div>
+ <div class="skies"><button data-key="auto">Automatic</button><button data-key="dawn">Dawn</button><button data-key="day">Day</button><button data-key="dusk">Dusk</button><button data-key="night">Night</button></div>
+ <label><input type="checkbox" id="eco"> Low power</label>
+ <label><input type="checkbox" id="less"> Reduce motion</label>
+ <label><input type="checkbox" id="depth"> Parallax</label>
+ <label class="loudness">Music volume <input type="range" min="0" max="100" id="level" aria-label="Music volume"></label>
+ <button data-film>⛶　Cinematic mode</button>
+ <button data-atlas>↗　Explore · Ctrl K</button>
+ </dialog></body></html>

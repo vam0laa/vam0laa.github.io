@@ -1,0 +1,63 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Mochi — niri.run</title><meta name="description" content="Kişisel yapay zekâ arkadaşı ve masaüstü ajanı. Geliştiriliyor."><link rel="canonical" href="https://vam0laa.github.io/tr/mochi/">
+ <link rel="alternate" hreflang="en" href="https://vam0laa.github.io/mochi/"><link rel="alternate" hreflang="tr" href="https://vam0laa.github.io/tr/mochi/">
+ <meta property="og:type" content="website"><meta property="og:title" content="Mochi — niri.run"><meta property="og:url" content="https://vam0laa.github.io/tr/mochi/"><meta property="og:description" content="Kişisel yapay zekâ arkadaşı ve masaüstü ajanı. Geliştiriliyor.">
+ <meta property="og:image" content="https://vam0laa.github.io/mochi-share.jpg"><meta name="twitter:card" content="summary_large_image">
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Mochi","url":"https://vam0laa.github.io/tr/mochi/","inLanguage":"tr"}</script>
+ <script>
+ const hours={"5":"dawn","8":"day","17":"dusk","20":"night"}, skies=["auto","dawn","day","dusk","night"];
+ const clock=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'Europe/Istanbul'});
+ function currentSky(time){return hours[Object.keys(hours).filter(h=>+h<=parseInt(time,10)).pop()]||'night'}
+ const doc=document.documentElement;
+ let choice='auto';
+ try{
+ const pref=localStorage.getItem('sky');
+ if(skies.includes(pref))choice=pref;
+ doc.classList.toggle('returning',!!localStorage.getItem('visited'));
+ doc.classList.toggle('still',localStorage.getItem('pause')==='yes');
+ localStorage.setItem('visited','1')
+ }catch{}
+ doc.dataset.theme=choice==='auto'?currentSky(clock.format()):choice;
+ 
+ </script><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/pages.css"><link rel="icon" href="/icon.svg">
+ <script defer src="/app.js"></script><script defer src="/world.js"></script>
+ 
+ </head>
+ <body class="inside "><a class="skip" href="#content">İçeriğe geç</a><div class="bar"><a class="brand" href="/tr/"><svg aria-hidden="true" viewBox="0 0 73 32"><path fill="currentColor" d="M0 32 18 2Q19 0 22 0H35L44 13H26L16 30Q15 32 12 32ZM29 18H47L57 2Q58 0 61 0H73L55 30Q54 32 51 32H38Z"/></svg>niri.run</a>
+ <button data-settings>◷ <time></time></button>
+ <a class="language" href="/mochi/">EN</a>
+ <button data-atlas>Keşfet　☰</button></div>
+ <main id="content"><div class="case mochi"><div><a href="/tr/#projects">← Projeler</a><h1>Mochi</h1><strong>Geliştiriliyor</strong><p class="lead">Kişisel yapay zekâ arkadaşı ve masaüstü ajanı</p></div>
+ <figure><div class="diagram" aria-hidden="true">
+  <svg viewBox="0 0 400 260" fill="none" stroke="currentColor">
+    <g stroke-dasharray="3 6"><ellipse cx="200" cy="130" rx="150" ry="63" transform="rotate(29 200 130)"/>
+    <ellipse cx="200" cy="130" rx="150" ry="63" transform="rotate(-29 200 130)"/></g>
+    <path d="M144 148C144 78 256 78 256 148Q256 169 200 169T144 148" fill="#fff9ee" stroke-width="2"/>
+    <path d="M179 132v6m42-6v6" stroke-width="6" stroke-linecap="round"/>
+    <path d="M192 142q8 9 16 0" stroke-width="2"/>
+    <g transform="translate(249 94) scale(.6)" fill="#fe7d64"><path d="M0-22C3-7 5-4 19 0 5 3 3 7 0 22-3 7-5 4-19 0-5-4-3-7 0-22"/></g>
+  </svg><span>Ses</span><span>Yerel hafıza</span><span>Masaüstü</span><span>Karakter</span></div><figcaption>Konsept · geliştirme hedefleri</figcaption></figure></div>
+ <div class="chapter"><p class="lead">Geliştirme aşamasında olan açık kaynaklı bir proje. Fikir, yapay zekâya sohbet penceresinin ötesinde, masaüstünde bir yer açmak.</p><div><h2>Masaüstünde ne kalır?</h2><p>Tasarım hedefi anıları cihazda tutmak ve kullanıcının kendi model anahtarını getirebilmesi (BYOK). Ses, kişilik ve masaüstü araçlarına erişim ayrı ayrı düşünülüyor. Çizim bu hedefleri gösteriyor.</p><p>Hedefler arasında hareketli bir anime karakteri, yerel hafıza, sesli iletişim ve bilgisayar kontrolü var. Bunlar geliştirme hedefleri, henüz sunulduğu doğrulanmış özellikler değil.</p>
+ </div></div>
+ <a class="visit" href="/tr/codex/">Codex UI　↗</a></main><div class="bar tail"><a href="/tr/">← niri.run</a><a class="visit" href="/tr/room/">niri’nin odası　↗</a></div><dialog id="atlas" class="panel" aria-labelledby="atlasTitle">
+ <form method="dialog"><button class="shut" aria-label="Kapat">×</button></form>
+ <h2 id="atlasTitle">Keşfet</h2>
+ <input type="search" autofocus placeholder="Bu dünyada ara" aria-label="Ara">
+ <div class="routes"><a  href="/tr/">Ana sayfa</a><a  href="/tr/room/">niri’nin odası</a><a  href="/tr/karia/">Karia</a><a aria-current="page" href="/tr/mochi/">Mochi</a><a  href="/tr/codex/">Codex UI</a><a  href="/tr/garden/">Dijital bahçe</a><a  href="/tr/now/">Şu sıralar</a><a  href="/tr/setup/">Çalışma alanı</a><a  href="/tr/guestbook/">Misafir defteri</a><a  href="/tr/archive/">Arşiv ve hatıralar</a><a  href="/tr/#about">Hakkımda</a><a  href="/tr/#projects">Projeler</a><a  href="/tr/#journal">Günlük</a><a  href="/tr/#contact">İletişim</a>
+ <button data-settings>Atmosfer</button>
+ <button data-mix>Müzik</button>
+ <button data-change="auto">Otomatik</button><button data-change="dawn">Sabah</button><button data-change="day">Gündüz</button><button data-change="dusk">Gün batımı</button><button data-change="night">Gece</button>
+ <button data-film>Sinema</button></div>
+ <p hidden role="status">Sonuç yok</p></dialog>
+ <dialog id="settings" class="panel" aria-labelledby="settingsTitle">
+ <form method="dialog"><button class="shut" aria-label="Kapat">×</button></form>
+ <h2 id="settingsTitle">Atmosfer</h2>
+ <div class="zone">Türkiye · <time></time></div>
+ <div class="skies"><button data-key="auto">Otomatik</button><button data-key="dawn">Sabah</button><button data-key="day">Gündüz</button><button data-key="dusk">Gün batımı</button><button data-key="night">Gece</button></div>
+ <label><input type="checkbox" id="eco"> Düşük güç</label>
+ <label><input type="checkbox" id="less"> Hareketi azalt</label>
+ <label><input type="checkbox" id="depth"> Parallax</label>
+ <label class="loudness">Müzik sesi <input type="range" min="0" max="100" id="level" aria-label="Müzik sesi"></label>
+ <button data-film>⛶　Sinema modu</button>
+ <button data-atlas>↗　Keşfet · Ctrl K</button>
+ </dialog></body></html>

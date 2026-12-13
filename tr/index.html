@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" type="application/rss+xml" href="/tr/feed.xml"><title>niri.run — Bağımsız geliştirici</title><meta name="description" content="Bağımsız geliştirici niri’nin küçük dünyası. Karia, Mochi, geliştirme notları ve deniz kenarında sakin bir köşe.">
+<link rel="canonical" href="https://vam0laa.github.io/tr/"><link rel="alternate" hreflang="tr" href="https://vam0laa.github.io/tr/"><link rel="alternate" hreflang="en" href="https://vam0laa.github.io/"><link rel="alternate" hreflang="x-default" href="https://vam0laa.github.io/">
+<meta property="og:type" content="website"><meta property="og:title" content="niri.run — Bağımsız geliştirici"><meta property="og:description" content="Bağımsız geliştirici niri’nin küçük dünyası. Karia, Mochi, geliştirme notları ve deniz kenarında sakin bir köşe.">
+<meta property="og:url" content="https://vam0laa.github.io/tr/"><meta property="og:locale" content="tr_TR">
+<meta property="og:image" content="https://vam0laa.github.io/share.jpg"><meta property="og:image:alt" content="niri — build. ship. run."><meta name="twitter:card" content="summary_large_image">
+<script>
+ const hours={"5":"dawn","8":"day","17":"dusk","20":"night"}, skies=["auto","dawn","day","dusk","night"];
+ const clock=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'Europe/Istanbul'});
+ function currentSky(time){return hours[Object.keys(hours).filter(h=>+h<=parseInt(time,10)).pop()]||'night'}
+ const doc=document.documentElement;
+ let choice='auto';
+ try{
+ const pref=localStorage.getItem('sky');
+ if(skies.includes(pref))choice=pref;
+ doc.classList.toggle('returning',!!localStorage.getItem('visited'));
+ doc.classList.toggle('still',localStorage.getItem('pause')==='yes');
+ localStorage.setItem('visited','1')
+ }catch{}
+ doc.dataset.theme=choice==='auto'?currentSky(clock.format()):choice;
+ const preload=document.createElement('link');
+ preload.rel='preload';preload.as='image';preload.type='image/avif';preload.fetchPriority='high';
+ preload.href='/'+doc.dataset.theme+(matchMedia('(max-aspect-ratio:1/1)').matches?'-tall':'')+'.avif';
+ document.head.append(preload)
+ </script>
+<link rel="preload" href="../hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../icon.svg"><link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://vam0laa.github.io/tr/","inLanguage":"tr","mainEntity":{"@type":"Person","name":"niri","url":"https://vam0laa.github.io","sameAs":["https://github.com/vam0laa"]}}</script>
+<script defer src="../app.js"></script><script defer src="/world.js"></script><script defer src="../scene.js"></script><script defer src="../sound.js"></script></head>
+<body><a class="skip" href="#about">İçeriğe geç</a>
+<main><section id="home"><div class="scene" aria-hidden="true">
+ <noscript><picture class="day">
+  <source type="image/avif" media="(max-aspect-ratio: 1/1)" srcset="../day-tall.avif">
+  <source media="(max-aspect-ratio: 1/1)" srcset="../day-tall.webp">
+  <source type="image/avif" srcset="../day.avif">
+  <img alt="" src="../day.webp" fetchpriority="high"></picture></noscript>
+ <template id="day-art"><picture class="day">
+  <source type="image/avif" media="(max-aspect-ratio: 1/1)" srcset="../day-tall.avif">
+  <source media="(max-aspect-ratio: 1/1)" srcset="../day-tall.webp">
+  <source type="image/avif" srcset="../day.avif">
+  <img alt="" src="../day.webp" fetchpriority="high"></picture></template><template id="night-art"><picture class="night">
+  <source type="image/avif" media="(max-aspect-ratio: 1/1)" srcset="../night-tall.avif">
+  <source media="(max-aspect-ratio: 1/1)" srcset="../night-tall.webp">
+  <source type="image/avif" srcset="../night.avif">
+  <img alt="" src="../night.webp" fetchpriority="high"></picture></template><template id="dusk-art"><picture class="dusk">
+  <source type="image/avif" media="(max-aspect-ratio: 1/1)" srcset="../dusk-tall.avif">
+  <source media="(max-aspect-ratio: 1/1)" srcset="../dusk-tall.webp">
+  <source type="image/avif" srcset="../dusk.avif">
+  <img alt="" src="../dusk.webp" fetchpriority="high"></picture></template><template id="dawn-art"><picture class="dawn">
+  <source type="image/avif" media="(max-aspect-ratio: 1/1)" srcset="../dawn-tall.avif">
+  <source media="(max-aspect-ratio: 1/1)" srcset="../dawn-tall.webp">
+  <source type="image/avif" srcset="../dawn.avif">
+  <img alt="" src="../dawn.webp" fetchpriority="high"></picture></template>
+ <script>const plate=document.getElementById(doc.dataset.theme+'-art');plate.after(plate.content.cloneNode(true))</script>
+ <div class="stars"></div><i class="beacon"></i>
+ <canvas id="water"></canvas></div><div class="flock" aria-hidden="true"><svg viewBox="0 0 60 24"><path d="M30 19Q16 3 0 8Q14 6 30 14Q43 1 60 7Q40 5 30 19" fill="currentColor"/></svg><svg viewBox="0 0 60 24"><path d="M30 19Q16 3 0 8Q14 6 30 14Q43 1 60 7Q40 5 30 19" fill="currentColor"/></svg><svg viewBox="0 0 60 24"><path d="M30 19Q16 3 0 8Q14 6 30 14Q43 1 60 7Q40 5 30 19" fill="currentColor"/></svg></div>
+ <header><a class="brand" href="#home"><svg aria-hidden="true" viewBox="0 0 73 32"><path fill="currentColor" d="M0 32 18 2Q19 0 22 0H35L44 13H26L16 30Q15 32 12 32ZM29 18H47L57 2Q58 0 61 0H73L55 30Q54 32 51 32H38Z"/></svg>niri.run</a>
+ <nav id="nav"><a href="#home">Ana sayfa<svg viewBox="0 0 42 9" aria-hidden="true"><path d="M1 5Q6 0 11 5T21 5T31 5T41 5" stroke="currentColor" stroke-width="2.5" fill="none"/></svg></a><a href="#about">Hakkımda</a><a href="#projects">Projeler</a><a href="/tr/room/">Oda</a><a href="#contact">İletişim</a><button data-atlas>Keşfet <span aria-hidden="true">＋</span></button><button class="mobile-time" data-settings><time></time> · Atmosfer</button></nav>
+ <div class="tools"><a class="language" hreflang="en" href="../index.html" aria-label="EN / TR — English"><span >EN</span> / <span class="active">TR</span></a>
+ <button id="sky" class="circle" aria-label="Gece modu" title="Gece modu" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a8.6 8.6 0 1 0 11 11Z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
+ <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menü"><i></i><i></i></button></div></header>
+ <div class="identity"><div class="jp" lang="ja">小さな世界</div><h1 aria-label="niri"><svg viewBox="0 0 414 176" aria-hidden="true" fill="currentColor">
+<g transform="translate(32 0) skewX(-11)">
+<path d="M0 169V62Q0 56 6 56H36Q42 56 42 62V71C66 42 119 46 119 94V169Q119 174 114 174H80Q75 174 75 169V106C75 80 44 84 44 110V169Q44 174 39 174H5Q0 174 0 169"/>
+<g><rect x="132" y="56" width="44" height="118" rx="5"/><circle cx="154" cy="24" r="23"/></g>
+<path d="M190 169V61Q190 56 195 56H226Q232 56 232 62V77Q245 53 274 54Q279 54 279 59V89Q279 95 273 95C248 94 234 103 234 126V169Q234 174 229 174H195Q190 174 190 169"/>
+<g><rect x="290" y="56" width="44" height="118" rx="5"/><circle cx="312" cy="24" r="23"/></g></g>
+<g fill="#ff987e" transform="translate(388 68) scale(1.24)"><path d="M0-22C3-7 5-4 19 0 5 3 3 7 0 22-3 7-5 4-19 0-5-4-3-7 0-22"/></g></svg></h1><div class="motto">build. ship. run.</div></div>
+ <div class="edge"><a href="#about"><span class="circle"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></span>Keşfetmek için kaydır</a>
+ <button class="time" data-settings><time></time> <span></span>⌄</button>
+ <div class="controls">
+ <button id="pause" data-pause="Hareketi durdur" data-resume="Hareketi sürdür" aria-label="Hareketi durdur" title="Hareketi durdur"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5Z M2 12l10 5 10-5 M2 17l10 5 10-5"/></svg></button>
+ <div class="mixer">
+ <button type="button" id="sound" aria-pressed="false" title="Tide Letter"><span class="play-icon" aria-hidden="true"></span><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>Müzik</button>
+ <audio id="music" src="/tide.mp3" loop preload="none"></audio></div></div></div>
+ <button id="leave" hidden>Çık ×</button></section>
+<section id="about" class="wrap">
+ <div><h2>Selam, ben niri.</h2><p class="lead">İnternetin sakin köşelerini seven bağımsız bir geliştiriciyim.</p><p>“Acaba şöyle bir şey olsa?” diye başlayan fikirleri kullanabileceğim araçlara dönüştürmeyi seviyorum. Bazen bir Discord botu, bazen de masaüstünde bana eşlik edecek bir karakter.</p></div>
+ <figure class="postcard"><img src="../road.webp" srcset="../road-small.webp 640w, ../road.webp 1100w" sizes="(max-width:760px) 75vw, (max-width: 1540px) 36vw, 720px" width="1100" height="619" alt="Kıyı yolunda durmuş, körfezden geçen feribotu izleyen bir bisikletli." loading="lazy">
+ <figcaption>Benim küçük köşem <svg viewBox="0 0 42 9" aria-hidden="true"><path d="M1 5Q6 0 11 5T21 5T31 5T41 5" stroke="currentColor" stroke-width="2.5" fill="none"/></svg></figcaption>
+ <button id="shell" aria-label="Deniz kabuğunu dinle" title="Deniz kabuğunu dinle"><svg viewBox="0 0 100 90" aria-hidden="true"><g fill="#ffd3e9" stroke="#364a99" stroke-width="2"><path d="M34 67Q26 92 50 82Q74 92 66 67M50 78Q-9 57 7 33Q4 20 20 21Q21 5 37 10Q50-4 63 10Q79 5 80 21Q96 20 93 33Q109 57 50 78"/><path fill="none" d="M7 33 50 78 20 21M37 10 50 78 63 10M80 21 50 78 93 33"/></g></svg></button>
+ <p hidden role="status">Yazdan küçük bir parça buldun. Sende kalsın.</p></figure>
+ <p class="personal">Linux’u kurcalamayı ve animelerdeki sessiz anlara dalmayı seviyorum. Geçip giden bir tren, denizin üstünde ışık oyunları… O sakinlikten birazını buraya taşımak istedim.</p></section>
+<section id="projects" class="wrap"><h2>Seçili <em>projeler</em></h2>
+<article id="karia">
+ <figure><button id="enlarge" aria-label="Görseli büyüt" aria-haspopup="dialog"><img src="../karia.webp" alt="Karia’nın herkese açık Türkçe ana sayfası" width="1320" height="840" loading="lazy"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></span></button>
+ <figcaption>Karia’nın herkese açık Türkçe ana sayfası</figcaption></figure>
+ <div class="story"><h3>Karia</h3><span class="status">Yayında</span>
+ <strong>Çok amaçlı Discord botu</strong><p>Bir sunucuda bazen yardım alacak bir yere, bazen güvenliğe, bazen de iyi bir şarkıya ihtiyaç var. Karia bunları bir araya getiriyor.</p>
+ <details><summary>Proje detayları</summary><p>Moderasyon, anti-nuke koruması, müzik, destek talepleri, seviye sistemi, çekilişler ve web yönetim paneli.</p>
+ <p>Web arayüzü · HTML, CSS, JavaScript</p></details>
+ <a class="visit" href="/tr/karia/">Hikâyeyi oku　↗</a>
+ <a class="visit" href="https://kariabot.xyz/">Karia’ya git<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a></div></article><article id="mochi">
+ <figure><div class="diagram" aria-hidden="true">
+  <svg viewBox="0 0 400 260" fill="none" stroke="currentColor">
+    <g stroke-dasharray="3 6"><ellipse cx="200" cy="130" rx="150" ry="63" transform="rotate(29 200 130)"/>
+    <ellipse cx="200" cy="130" rx="150" ry="63" transform="rotate(-29 200 130)"/></g>
+    <path d="M144 148C144 78 256 78 256 148Q256 169 200 169T144 148" fill="#fff9ee" stroke-width="2"/>
+    <path d="M179 132v6m42-6v6" stroke-width="6" stroke-linecap="round"/>
+    <path d="M192 142q8 9 16 0" stroke-width="2"/>
+    <g transform="translate(249 94) scale(.6)" fill="#fe7d64"><path d="M0-22C3-7 5-4 19 0 5 3 3 7 0 22-3 7-5 4-19 0-5-4-3-7 0-22"/></g>
+  </svg><span>Ses</span><span>Yerel hafıza</span><span>Masaüstü</span><span>Karakter</span></div>
+ <figcaption>Tasarım hedefleri · Konsept çizimi</figcaption></figure>
+ <div class="story"><h3>Mochi</h3><span class="status">Geliştiriliyor</span>
+ <strong>Kişisel yapay zekâ arkadaşı ve masaüstü ajanı</strong><p>Geliştirme aşamasında olan açık kaynaklı bir proje. Fikir, yapay zekâya sohbet penceresinin ötesinde, masaüstünde bir yer açmak.</p>
+ <details><summary>Proje detayları</summary><p>Hedefler arasında hareketli bir anime karakteri, yerel hafıza, sesli iletişim ve bilgisayar kontrolü var. Bunlar geliştirme hedefleri, henüz sunulduğu doğrulanmış özellikler değil.</p>
+ </details>
+ <a class="visit" href="/tr/mochi/">Hikâyeyi oku　↗</a>
+ </div></article>
+<a class="codex-link" href="/tr/codex/">Codex UI <em>Linux için yapay zekâ istemcisi</em> ↗</a></section>
+<dialog aria-label="Karia’nın herkese açık Türkçe ana sayfası"><button autofocus aria-label="Kapat">×</button><img width="1320" height="840" alt="Karia’nın herkese açık Türkçe ana sayfası"></dialog>
+<a class="window-link" href="/tr/room/">
+<img src="/room.webp" width="384" height="216" loading="lazy" alt="">
+<span><small lang="ja">私の部屋</small>niri’nin odası <em>↗</em></span></a>
+<section id="journal"  class="wrap"><h2>Günlük</h2><div class="empty"><svg viewBox="0 0 140 90" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 53 134 8 94 79 67 58 47 75 45 58Z" fill="var(--paper)"/><path d="m45 58 89-50-74 44-13 23m13-23 7 6"/></svg><p>Henüz bir yazı yok. Geliştirme notlarım ve küçük keşiflerim burada yer alacak.</p></div></section>
+</main><footer id="contact" class="wrap"><img class="shore" alt="" src="../shore.webp" loading="lazy" width="1780" height="593"><svg viewBox="0 0 42 9" aria-hidden="true"><path d="M1 5Q6 0 11 5T21 5T31 5T41 5" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><h2>Merhaba de</h2><p>Discord’da sohbete katılabilir ya da GitHub’da kodlarıma göz atabilirsin.</p>
+<div class="links"><a href="https://discord.gg/niri">Discord <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a href="https://github.com/vam0laa">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a href="https://kariabot.xyz/">Karia <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a></div>
+<details><summary>Projelerime destek ol</summary><p>Kahve desteği henüz hazır değil.</p></details>
+<div class="directory"><a href="/tr/room/">niri’nin odası</a><a href="/tr/karia/">Karia</a><a href="/tr/mochi/">Mochi</a><a href="/tr/codex/">Codex UI</a><a href="/tr/garden/">Dijital bahçe</a><a href="/tr/now/">Şu sıralar</a><a href="/tr/setup/">Çalışma alanı</a><a href="/tr/guestbook/">Misafir defteri</a><a href="/tr/archive/">Arşiv ve hatıralar</a></div>
+<div class="end"><a class="brand" href="#home"><svg aria-hidden="true" viewBox="0 0 73 32"><path fill="currentColor" d="M0 32 18 2Q19 0 22 0H35L44 13H26L16 30Q15 32 12 32ZM29 18H47L57 2Q58 0 61 0H73L55 30Q54 32 51 32H38Z"/></svg>niri.run</a><a href="#home">Yüzeye dön ↑</a></div></footer><dialog id="atlas" class="panel" aria-labelledby="atlasTitle">
+ <form method="dialog"><button class="shut" aria-label="Kapat">×</button></form>
+ <h2 id="atlasTitle">Keşfet</h2>
+ <input type="search" autofocus placeholder="Bu dünyada ara" aria-label="Ara">
+ <div class="routes"><a aria-current="page" href="/tr/">Ana sayfa</a><a  href="/tr/room/">niri’nin odası</a><a  href="/tr/karia/">Karia</a><a  href="/tr/mochi/">Mochi</a><a  href="/tr/codex/">Codex UI</a><a  href="/tr/garden/">Dijital bahçe</a><a  href="/tr/now/">Şu sıralar</a><a  href="/tr/setup/">Çalışma alanı</a><a  href="/tr/guestbook/">Misafir defteri</a><a  href="/tr/archive/">Arşiv ve hatıralar</a><a  href="/tr/#about">Hakkımda</a><a  href="/tr/#projects">Projeler</a><a  href="/tr/#journal">Günlük</a><a  href="/tr/#contact">İletişim</a>
+ <button data-settings>Atmosfer</button>
+ <button data-mix>Müzik</button>
+ <button data-change="auto">Otomatik</button><button data-change="dawn">Sabah</button><button data-change="day">Gündüz</button><button data-change="dusk">Gün batımı</button><button data-change="night">Gece</button>
+ <button data-film>Sinema</button></div>
+ <p hidden role="status">Sonuç yok</p></dialog>
+ <dialog id="settings" class="panel" aria-labelledby="settingsTitle">
+ <form method="dialog"><button class="shut" aria-label="Kapat">×</button></form>
+ <h2 id="settingsTitle">Atmosfer</h2>
+ <div class="zone">Türkiye · <time></time></div>
+ <div class="skies"><button data-key="auto">Otomatik</button><button data-key="dawn">Sabah</button><button data-key="day">Gündüz</button><button data-key="dusk">Gün batımı</button><button data-key="night">Gece</button></div>
+ <label><input type="checkbox" id="eco"> Düşük güç</label>
+ <label><input type="checkbox" id="less"> Hareketi azalt</label>
+ <label><input type="checkbox" id="depth"> Parallax</label>
+ <label class="loudness">Müzik sesi <input type="range" min="0" max="100" id="level" aria-label="Müzik sesi"></label>
+ <button data-film>⛶　Sinema modu</button>
+ <button data-atlas>↗　Keşfet · Ctrl K</button>
+ </dialog></body></html>

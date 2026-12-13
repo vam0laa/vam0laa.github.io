@@ -1,0 +1,51 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Çalışma alanı — niri.run</title><meta name="description" content="Çalışma alanımda Linux kullanıyorum. Donanım ayrıntılarını ve yapılandırma dosyalarını burada paylaşmıyorum."><link rel="canonical" href="https://vam0laa.github.io/tr/setup/">
+ <link rel="alternate" hreflang="en" href="https://vam0laa.github.io/setup/"><link rel="alternate" hreflang="tr" href="https://vam0laa.github.io/tr/setup/">
+ <meta property="og:type" content="website"><meta property="og:title" content="Çalışma alanı — niri.run"><meta property="og:url" content="https://vam0laa.github.io/tr/setup/"><meta property="og:description" content="Çalışma alanımda Linux kullanıyorum. Donanım ayrıntılarını ve yapılandırma dosyalarını burada paylaşmıyorum.">
+ <meta property="og:image" content="https://vam0laa.github.io/share.jpg"><meta name="twitter:card" content="summary_large_image">
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Çalışma alanı","url":"https://vam0laa.github.io/tr/setup/","inLanguage":"tr"}</script>
+ <script>
+ const hours={"5":"dawn","8":"day","17":"dusk","20":"night"}, skies=["auto","dawn","day","dusk","night"];
+ const clock=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'Europe/Istanbul'});
+ function currentSky(time){return hours[Object.keys(hours).filter(h=>+h<=parseInt(time,10)).pop()]||'night'}
+ const doc=document.documentElement;
+ let choice='auto';
+ try{
+ const pref=localStorage.getItem('sky');
+ if(skies.includes(pref))choice=pref;
+ doc.classList.toggle('returning',!!localStorage.getItem('visited'));
+ doc.classList.toggle('still',localStorage.getItem('pause')==='yes');
+ localStorage.setItem('visited','1')
+ }catch{}
+ doc.dataset.theme=choice==='auto'?currentSky(clock.format()):choice;
+ 
+ </script><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/pages.css"><link rel="icon" href="/icon.svg">
+ <script defer src="/app.js"></script><script defer src="/world.js"></script>
+ 
+ </head>
+ <body class="inside "><a class="skip" href="#content">İçeriğe geç</a><div class="bar"><a class="brand" href="/tr/"><svg aria-hidden="true" viewBox="0 0 73 32"><path fill="currentColor" d="M0 32 18 2Q19 0 22 0H35L44 13H26L16 30Q15 32 12 32ZM29 18H47L57 2Q58 0 61 0H73L55 30Q54 32 51 32H38Z"/></svg>niri.run</a>
+ <button data-settings>◷ <time></time></button>
+ <a class="language" href="/setup/">EN</a>
+ <button data-atlas>Keşfet　☰</button></div>
+ <main id="content"><div class="leaf setup"><div><h1>Çalışma alanı</h1><p class="lead">Çalışma alanımda Linux kullanıyorum. Donanım ayrıntılarını ve yapılandırma dosyalarını burada paylaşmıyorum.</p></div><div><img src="/room.webp" alt=""><p>Kurgusal odanın çizimi. Henüz masaüstü görüntüsü paylaşılmadı.</p><a class="visit" href="/tr/room/">niri’nin odası　↗</a></div></div></main><div class="bar tail"><a href="/tr/">← niri.run</a><a class="visit" href="/tr/room/">niri’nin odası　↗</a></div><dialog id="atlas" class="panel" aria-labelledby="atlasTitle">
+ <form method="dialog"><button class="shut" aria-label="Kapat">×</button></form>
+ <h2 id="atlasTitle">Keşfet</h2>
+ <input type="search" autofocus placeholder="Bu dünyada ara" aria-label="Ara">
+ <div class="routes"><a  href="/tr/">Ana sayfa</a><a  href="/tr/room/">niri’nin odası</a><a  href="/tr/karia/">Karia</a><a  href="/tr/mochi/">Mochi</a><a  href="/tr/codex/">Codex UI</a><a  href="/tr/garden/">Dijital bahçe</a><a  href="/tr/now/">Şu sıralar</a><a aria-current="page" href="/tr/setup/">Çalışma alanı</a><a  href="/tr/guestbook/">Misafir defteri</a><a  href="/tr/archive/">Arşiv ve hatıralar</a><a  href="/tr/#about">Hakkımda</a><a  href="/tr/#projects">Projeler</a><a  href="/tr/#journal">Günlük</a><a  href="/tr/#contact">İletişim</a>
+ <button data-settings>Atmosfer</button>
+ <button data-mix>Müzik</button>
+ <button data-change="auto">Otomatik</button><button data-change="dawn">Sabah</button><button data-change="day">Gündüz</button><button data-change="dusk">Gün batımı</button><button data-change="night">Gece</button>
+ <button data-film>Sinema</button></div>
+ <p hidden role="status">Sonuç yok</p></dialog>
+ <dialog id="settings" class="panel" aria-labelledby="settingsTitle">
+ <form method="dialog"><button class="shut" aria-label="Kapat">×</button></form>
+ <h2 id="settingsTitle">Atmosfer</h2>
+ <div class="zone">Türkiye · <time></time></div>
+ <div class="skies"><button data-key="auto">Otomatik</button><button data-key="dawn">Sabah</button><button data-key="day">Gündüz</button><button data-key="dusk">Gün batımı</button><button data-key="night">Gece</button></div>
+ <label><input type="checkbox" id="eco"> Düşük güç</label>
+ <label><input type="checkbox" id="less"> Hareketi azalt</label>
+ <label><input type="checkbox" id="depth"> Parallax</label>
+ <label class="loudness">Müzik sesi <input type="range" min="0" max="100" id="level" aria-label="Müzik sesi"></label>
+ <button data-film>⛶　Sinema modu</button>
+ <button data-atlas>↗　Keşfet · Ctrl K</button>
+ </dialog></body></html>
